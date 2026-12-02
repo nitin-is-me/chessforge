@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { api, ApiError } from '../lib/api';
+import { PasswordField } from '../components/PasswordField';
 import { useSession } from '../store/session';
 
 interface LocationState {
@@ -92,9 +93,8 @@ export function LoginPage() {
               Forgot password?
             </Link>
           </label>
-          <input
+          <PasswordField
             id="login-password"
-            type="password"
             className="field"
             autoComplete="current-password"
             value={password}
@@ -172,9 +172,8 @@ export function SignupPage() {
           <label className="label" htmlFor="signup-password">
             Password
           </label>
-          <input
+          <PasswordField
             id="signup-password"
-            type="password"
             className="field"
             autoComplete="new-password"
             minLength={8}

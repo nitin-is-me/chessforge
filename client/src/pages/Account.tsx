@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { api, ApiError } from '../lib/api';
+import { PasswordField } from '../components/PasswordField';
 import { AuthShell } from './Auth';
 
 function Feedback({ tone, children }: { tone: 'ok' | 'error' | 'muted'; children: React.ReactNode }) {
@@ -179,9 +180,8 @@ function SetNewPasswordForm({ token }: { token: string }) {
             <label className="label" htmlFor="reset-password">
               New password
             </label>
-            <input
+            <PasswordField
               id="reset-password"
-              type="password"
               className="field"
               autoComplete="new-password"
               minLength={8}
@@ -194,9 +194,8 @@ function SetNewPasswordForm({ token }: { token: string }) {
             <label className="label" htmlFor="reset-confirm">
               Repeat password
             </label>
-            <input
+            <PasswordField
               id="reset-confirm"
-              type="password"
               className="field"
               autoComplete="new-password"
               minLength={8}
